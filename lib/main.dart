@@ -1302,33 +1302,45 @@ class SplashScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: kAppBg,
-      body: Center(
-        child: TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0, end: 1),
-          duration: const Duration(milliseconds: 700),
-          curve: Curves.easeOut,
-          builder: (context, t, child) => Opacity(
-            opacity: t,
-            child: Transform.scale(scale: 0.92 + 0.08 * t, child: child),
+      body: Container(
+        // Gradasi sangat halus sekeluarga kAppBg; warna atas sama persis
+        // dengan launch_background native (#F2F7EE) agar tidak ada kedip,
+        // dan logo transparan menyatu tanpa kotak putih.
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [kAppBg, Color(0xFFE6F0DF)],
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.asset('assets/logo.png', width: 240, height: 240),
-              const SizedBox(height: 16),
-              const Text(
-                'Fit Santai',
-                style: TextStyle(
-                  fontSize: 34,
-                  fontWeight: FontWeight.w800,
-                  color: kBrandGreen,
+        ),
+        child: Center(
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: 1),
+            duration: const Duration(milliseconds: 700),
+            curve: Curves.easeOut,
+            builder: (context, t, child) => Opacity(
+              opacity: t,
+              child: Transform.scale(scale: 0.92 + 0.08 * t, child: child),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Image.asset('assets/logo.png', width: 240, height: 240),
+                const SizedBox(height: 16),
+                const Text(
+                  'Fit Santai',
+                  style: TextStyle(
+                    fontSize: 34,
+                    fontWeight: FontWeight.w800,
+                    color: kBrandGreen,
+                  ),
                 ),
-              ),
-              const Text(
-                'Olahraga Harian — di rumah, tanpa alat',
-                style: TextStyle(fontSize: 15, color: kBrandOrange),
-              ),
-            ],
+                const Text(
+                  'Olahraga Harian — di rumah, tanpa alat',
+                  style: TextStyle(fontSize: 15, color: kBrandOrange),
+                ),
+              ],
+            ),
           ),
         ),
       ),
