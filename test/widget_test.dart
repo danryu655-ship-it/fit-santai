@@ -1,6 +1,6 @@
 import 'dart:ui' show Size;
 
-import 'package:flutter/material.dart' show ActionChip;
+import 'package:flutter/material.dart' show ActionChip, Scrollable;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fitsantai/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,6 +17,7 @@ void main() {
           expect(e.steps, isNotEmpty);
           expect(e.manfaat, isNotEmpty, reason: e.name);
           expect(e.menguatkan, isNotEmpty, reason: e.name);
+          expect(e.tipsPelatih, isNotEmpty, reason: e.name);
         }
       }
     }
@@ -218,5 +219,66 @@ void main() {
     prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('gender'), 'pria');
     expect(prefs.getString('level'), 'newbie');
+  });
+
+  testWidgets('wanita: tab Diet, tujuan, menu, checklist', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({
+      'onboarded_v2': true,
+      'genderLocked': true,
+      'gender': 'wanita',
+      'level': 'newbie',
+    });
+    await tester.pumpWidget(const FitSantaiApp());
+    await tester.pump(const Duration(milliseconds: 1700));
+    expect(find.text('Diet'), findsOneWidget);
+    expect(find.text('Makanan'), findsNothing);
+    await tester.tap(find.text('Diet'));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Diet Wanita'), findsOneWidget);
+    expect(find.text('Turun berat badan'), findsOneWidget);
+    expect(find.text('Jaga berat'), findsOneWidget);
+    expect(find.text('Bentuk badan'), findsOneWidget);
+    expect(find.text('Menu 7 Hari'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Checklist Hari Ini'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Checklist Hari Ini'), findsOneWidget);
+    expect(find.textContaining('Air putih 0 dari 8 gelas'), findsOneWidget);
+    // Ganti tujuan tersimpan.
+    await tester.scrollUntilVisible(
+      find.text('Bentuk badan'),
+      -300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Bentuk badan'));
+    await tester.pump(const Duration(milliseconds: 300));
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('dietGoal'), 'bentuk');
+    expect(find.textContaining('Protein lebih tinggi'), findsOneWidget);
+  });
+
+  testWidgets('pria: tab Makanan tetap, tanpa Diet', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({
+      'onboarded_v2': true,
+      'genderLocked': true,
+      'gender': 'pria',
+      'level': 'newbie',
+    });
+    await tester.pumpWidget(const FitSantaiApp());
+    await tester.pump(const Duration(milliseconds: 1700));
+    expect(find.text('Makanan'), findsOneWidget);
+    expect(find.text('Diet'), findsNothing);
+    await tester.tap(find.text('Makanan'));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Makanan Pendukung Latihan'), findsOneWidget);
+    expect(find.text('Diet Wanita'), findsNothing);
   });
 }

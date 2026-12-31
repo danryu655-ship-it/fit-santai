@@ -38,6 +38,9 @@ class Exercise {
 
   /// Bagian tubuh yang dikuatkan gerakan ini.
   String get menguatkan => kExerciseBenefits[name]?.$2 ?? '';
+
+  /// Tips pelatih (aba-aba bentuk) — lihat kCoachTips.
+  String get tipsPelatih => kCoachTips[name] ?? '';
 }
 
 /// Manfaat tiap gerakan: (bagus untuk, menguatkan). Ditulis sekali per
@@ -160,6 +163,273 @@ const Map<String, (String, String)> kExerciseBenefits = {
     'Kaki, pinggul, dan daya tahan jantung-paru',
   ),
 };
+
+/// Tips pelatih tiap gerakan: aba-aba bentuk yang benar, ditulis
+/// sekali per nama gerakan (seperti kExerciseBenefits).
+const Map<String, String> kCoachTips = {
+  'Pemanasan + mobilitas': 'Gerak pelan dan terkendali, napas tetap santai.',
+  'Push-up dinding': 'Badan lurus seperti papan, siku menekuk ±45° dari badan.',
+  'Push-up lutut': 'Pinggul sejajar bahu, jangan menungging atau melorot.',
+  'Push-up standar':
+      'Kencangkan perut dan bokong, dada turun mendekati lantai.',
+  'Archer push-up':
+      'Lengan lurus tetap tegang, berat badan condong ke lengan yang menekuk.',
+  'Diamond push-up': 'Siku rapat ke badan, dorong lewat telapak tangan.',
+  'Pike push-up ringan': 'Pinggul tinggi, kepala turun di antara kedua tangan.',
+  'Pike push-up': 'Tekan lantai menjauh, punggung tetap panjang.',
+  'Handstand wall hold': 'Jari tangan mencengkeram lantai, perut dikencangkan.',
+  'Chair dip': 'Bahu jauh dari telinga, turun sampai siku ±90°.',
+  'Squat pakai kursi': 'Dorong tumit, lutut searah jari kaki.',
+  'Squat standar': 'Dada tegak, pinggul turun ke belakang seperti mau duduk.',
+  'Jump squat':
+      'Mendarat pelan dengan lutut menekuk, langsung siap lompat lagi.',
+  'Bulgarian split squat': 'Badan tegak, lutut depan searah jari kaki.',
+  'Reverse lunge': 'Langkah ke belakang cukup jauh, badan tetap tegak.',
+  'Glute bridge': 'Dorong lewat tumit, remas bokong di posisi atas 1 detik.',
+  'Hip thrust di sofa':
+      'Dagu sedikit menunduk, remas bokong sampai pinggul sejajar lutut.',
+  'Single-leg hip thrust':
+      'Pinggul tetap rata, jangan miring ke sisi kaki yang terangkat.',
+  'Glute kickback': 'Pinggul diam menghadap lantai, gerak hanya dari bokong.',
+  'Bird-dog': 'Punggung rata seperti meja, gerak pelan tanpa goyang.',
+  'Dead bug': 'Punggung bawah tetap menempel lantai sepanjang gerakan.',
+  'Plank': 'Badan satu garis, jangan menahan napas.',
+  'Side plank': 'Pinggul terangkat, badan lurus dari kepala sampai kaki.',
+  'Hollow body hold': 'Punggung bawah menekan lantai, rusuk turun.',
+  'Superman hold': 'Angkat secukupnya, leher tetap netral menghadap lantai.',
+  'Marching in place': 'Lutut setinggi pinggul, ayun lengan berlawanan.',
+  'Mountain climber': 'Pinggul stabil, lutut ditarik cepat bergantian.',
+  'Burpee': 'Mendarat pelan, berdiri tegak penuh di akhir tiap repetisi.',
+  'Sprint di tempat':
+      'Langkah ringan dan cepat, badan sedikit condong ke depan.',
+};
+
+// ------------------------------------------------------ diet wanita
+//
+// Tab Diet khusus porsi Wanita (keputusan user 31 Des 2026). Menu
+// Indonesia terjangkau, tanpa diet ekstrem dan tanpa klaim medis.
+
+class DietMeal {
+  const DietMeal(this.label, this.menu, this.kkal, this.protein);
+  final String label;
+  final String menu;
+  final int kkal;
+  final int protein;
+}
+
+class DietDay {
+  const DietDay(this.day, this.meals, this.note);
+  final String day;
+  final List<DietMeal> meals;
+
+  /// Sorotan gizi hari ini (zat besi/kalsium/serat/protein).
+  final String note;
+  int get totalKkal => meals.fold(0, (a, m) => a + m.kkal);
+  int get totalProtein => meals.fold(0, (a, m) => a + m.protein);
+}
+
+const kDietDays = <DietDay>[
+  DietDay('Senin', [
+    DietMeal('Sarapan', 'Oatmeal + susu + pisang + 1 telur rebus', 380, 18),
+    DietMeal(
+      'Makan siang',
+      'Nasi merah + ayam panggang + tumis bayam + tempe',
+      520,
+      38,
+    ),
+    DietMeal('Camilan', 'Yogurt plain + pepaya', 150, 8),
+    DietMeal(
+      'Makan malam',
+      'Sup tahu sayur + nasi porsi sedang + telur',
+      450,
+      24,
+    ),
+  ], 'Bayam + ayam membantu zat besi; yogurt menambah kalsium.'),
+  DietDay('Selasa', [
+    DietMeal('Sarapan', 'Roti gandum + telur dadar + susu', 390, 20),
+    DietMeal('Makan siang', 'Nasi + ikan kembung + sayur asem + tahu', 540, 36),
+    DietMeal('Camilan', 'Pisang + kacang rebus segenggam', 180, 6),
+    DietMeal(
+      'Makan malam',
+      'Tumis tempe kacang panjang + nasi + telur rebus',
+      460,
+      26,
+    ),
+  ], 'Ikan kembung: protein + omega-3 terjangkau; kacang menambah serat.'),
+  DietDay('Rabu', [
+    DietMeal('Sarapan', 'Bubur kacang hijau + susu + 1 telur rebus', 400, 19),
+    DietMeal(
+      'Makan siang',
+      'Nasi merah + daging ayam semur + brokoli wortel',
+      530,
+      37,
+    ),
+    DietMeal('Camilan', 'Apel/pir + yogurt plain', 160, 7),
+    DietMeal('Makan malam', 'Pecel sayur + tempe + nasi porsi sedang', 470, 23),
+  ], 'Kacang hijau dan sayur warna-warni kaya serat dan folat.'),
+  DietDay('Kamis', [
+    DietMeal('Sarapan', 'Ubi kukus + susu + telur rebus 2 butir', 410, 21),
+    DietMeal(
+      'Makan siang',
+      'Nasi + lele goreng air-fryer/panggang + lalap + sambal',
+      550,
+      35,
+    ),
+    DietMeal('Camilan', 'Edamame/kacang kedelai rebus', 170, 12),
+    DietMeal('Makan malam', 'Capcay tahu ayam + nasi porsi sedang', 460, 27),
+  ], 'Edamame dan tahu: protein nabati + kalsium.'),
+  DietDay('Jumat', [
+    DietMeal('Sarapan', 'Nasi + telur balado + tumis kangkung', 420, 18),
+    DietMeal(
+      'Makan siang',
+      'Nasi merah + ayam bakar + urap sayur + tempe',
+      540,
+      38,
+    ),
+    DietMeal('Camilan', 'Smoothie pisang + susu + oat', 190, 8),
+    DietMeal(
+      'Makan malam',
+      'Soto ayam bening + nasi porsi sedang + telur',
+      450,
+      28,
+    ),
+  ], 'Kangkung dan urap: zat besi nabati, bantu dengan buah vitamin C.'),
+  DietDay('Sabtu', [
+    DietMeal('Sarapan', 'Pancake oat pisang + yogurt', 390, 15),
+    DietMeal(
+      'Makan siang',
+      'Nasi + ikan kembung balado + tumis buncis + tahu',
+      550,
+      36,
+    ),
+    DietMeal('Camilan', 'Mangga/jeruk + kacang rebus', 170, 5),
+    DietMeal(
+      'Makan malam',
+      'Tempe bacem + sayur bening bayam jagung + nasi',
+      470,
+      24,
+    ),
+  ], 'Buah vitamin C membantu penyerapan zat besi dari bayam.'),
+  DietDay('Minggu', [
+    DietMeal('Sarapan', 'Nasi + ayam suwir + sayur + susu', 430, 24),
+    DietMeal(
+      'Makan siang',
+      'Nasi merah + telur + tempe orek + sayur lodeh ringan',
+      530,
+      27,
+    ),
+    DietMeal('Camilan', 'Yogurt + pisang', 160, 8),
+    DietMeal('Makan malam', 'Sup ikan sayur + nasi porsi sedang', 450, 30),
+  ], 'Hari libur latihan: tetap cukup protein dan serat, porsi santai.'),
+];
+
+const kDietGoals = <String, (String, String)>{
+  'turun': (
+    'Turun berat badan',
+    'Defisit ringan sekitar 300–500 kkal dari kebutuhan harian. '
+        'Menu di bawah ±1.500–1.600 kkal; sesuaikan porsi nasi '
+        '±3–4 sendok makan bila berat tidak bergerak 2–3 minggu. '
+        'Target realistis 0,25–0,5 kg per minggu, bukan diet ekstrem.',
+  ),
+  'jaga': (
+    'Jaga berat',
+    'Makan di sekitar kebutuhan harian (maintenance). Bila berat '
+        'turun terus, tambah porsi nasi/ubi; bila naik terus, kurangi '
+        'sedikit camilan dan gorengan.',
+  ),
+  'bentuk': (
+    'Bentuk badan',
+    'Protein lebih tinggi (target ±1,6 g/kg berat badan) dan kalori '
+        'cukup agar otot terbentuk. Tambah 1 telur/susu/tempe di '
+        'camilan dan jangan lewatkan makan sesudah latihan.',
+  ),
+};
+
+const kDietShopping = <String, List<String>>{
+  'Protein': [
+    'Telur 1 papan (30 butir)',
+    'Dada/paha ayam 1 kg',
+    'Ikan kembung 500 g',
+    'Lele 500 g',
+    'Tempe 4 papan',
+    'Tahu 10 buah',
+    'Susu UHT plain 1 liter',
+    'Yogurt plain 4 cup',
+    'Edamame/kacang kedelai 250 g',
+  ],
+  'Sayur & buah': [
+    'Bayam 2 ikat',
+    'Kangkung 1 ikat',
+    'Brokoli + wortel 500 g',
+    'Kacang panjang + buncis 500 g',
+    'Sayur sop/capcay 1 paket',
+    'Pisang 1 sisir',
+    'Pepaya/apel/jeruk/mangga secukupnya',
+    'Jagung manis 2 buah',
+  ],
+  'Karbohidrat': [
+    'Beras merah/putih 2 kg',
+    'Oatmeal 500 g',
+    'Ubi 1 kg',
+    'Roti gandum 1 bungkus',
+    'Kacang hijau 250 g',
+  ],
+  'Lain-lain': [
+    'Kacang tanah rebus 250 g',
+    'Bumbu dapur: bawang, cabai, kunyit, jahe, lengkuas',
+    'Minyak secukupnya (pakai sedikit)',
+    'Kecap dan sambal secukupnya',
+  ],
+};
+
+class SelfCare {
+  const SelfCare(this.title, this.duration, this.asset, this.steps);
+  final String title;
+  final String duration;
+  final String asset;
+  final List<String> steps;
+}
+
+const kSelfCare = <SelfCare>[
+  SelfCare('Morning Stretch', '5 menit', 'assets/exercises/w01_pemanasan.jpg', [
+    'Bangun, duduk di tepi kasur, tarik napas dalam 3 kali.',
+    'Putar leher dan bahu pelan ke dua arah, masing-masing 30 detik.',
+    'Rentangkan tangan ke atas sambil jinjit, tahan 15 detik, ulangi 3 kali.',
+    'Tekuk badan ke samping bergantian, 30 detik per sisi.',
+    'Putar pinggang dan pergelangan kaki pelan, lalu jalan di tempat 1 menit.',
+  ]),
+  SelfCare('Postur Tegak', '5 menit', 'assets/exercises/w05_birddog.jpg', [
+    'Berdiri membelakangi dinding: tumit, bokong, punggung, kepala menempel.',
+    'Tarik dagu sedikit ke belakang, tahan 20 detik, ulangi 3 kali.',
+    'Remas tulang belikat seperti menjepit pensil, tahan 10 detik x 5.',
+    'Bird-dog pelan 6 kali per sisi, punggung tetap rata.',
+    'Jalan santai 1 menit sambil menjaga dada terbuka dan bahu rileks.',
+  ]),
+  SelfCare(
+    'Relaksasi Leher & Bahu',
+    '5 menit',
+    'assets/exercises/w12_kickback.jpg',
+    [
+      'Duduk tegak, miringkan kepala ke kanan sampai terasa regang, tahan 30 detik.',
+      'Ganti sisi kiri, tahan 30 detik.',
+      'Putar bahu ke belakang 10 kali, lalu ke depan 10 kali.',
+      'Silangkan satu lengan di depan dada, tahan dengan lengan lain 30 detik per sisi.',
+      'Tarik napas dalam, hembuskan pelan sambil menurunkan bahu, ulangi 5 kali.',
+    ],
+  ),
+  SelfCare(
+    'Peregangan Sebelum Tidur',
+    '7 menit',
+    'assets/exercises/w03_glute_bridge.jpg',
+    [
+      'Duduk bersila, tekuk badan ke depan sejauh nyaman, tahan 45 detik.',
+      'Luruskan satu kaki, raih ujung kaki pelan, 40 detik per sisi.',
+      'Posisi anak (child pose): duduk di tumit, tangan ke depan, 1 menit.',
+      'Berbaring, tarik satu lutut ke dada 40 detik per sisi.',
+      'Berbaring telentang, napas dalam pelan 1 menit sampai badan rileks.',
+    ],
+  ),
+];
 
 class Program {
   const Program(this.title, this.minutes, this.focus, this.exercises);
@@ -1088,6 +1358,13 @@ class _HomeShellState extends State<HomeShell> {
   String? _advanceUnlockDate;
   List<String> _weights = [];
   Map<String, int> _repAdjust = {};
+  // Tab Diet (khusus Wanita): tujuan, hari terpilih, checklist harian,
+  // air minum, dan daftar belanja — semua lokal di HP.
+  String _dietGoal = 'turun';
+  int _dietDay = DateTime.now().weekday - 1;
+  Set<String> _dietChecked = {};
+  int _dietWater = 0;
+  Set<String> _dietShopChecked = {};
   bool _reminderOn = true;
   bool _eveningOn = false;
   int _remHour = 6;
@@ -1143,6 +1420,20 @@ class _HomeShellState extends State<HomeShell> {
         p.setString('level', _level);
       }
       _weights = p.getStringList('weights') ?? [];
+      _dietGoal = p.getString('dietGoal') ?? 'turun';
+      if (!kDietGoals.containsKey(_dietGoal)) _dietGoal = 'turun';
+      // Checklist diet hanya berlaku hari ini; hari baru = mulai kosong.
+      if (p.getString('dietCheckDate') == _todayKey()) {
+        _dietChecked = (p.getStringList('dietChecked') ?? []).toSet();
+        _dietWater = p.getInt('dietWater') ?? 0;
+      } else {
+        _dietChecked = {};
+        _dietWater = 0;
+        p.setString('dietCheckDate', _todayKey());
+        p.setStringList('dietChecked', []);
+        p.setInt('dietWater', 0);
+      }
+      _dietShopChecked = (p.getStringList('dietShopChecked') ?? []).toSet();
       _reminderOn = p.getBool('reminderOn') ?? true;
       _eveningOn = p.getBool('eveningOn') ?? false;
       _remHour = p.getInt('remHour') ?? 6;
@@ -1340,21 +1631,30 @@ class _HomeShellState extends State<HomeShell> {
         child: switch (_tab) {
           0 => _beranda(),
           1 => _programTab(),
-          2 => _makananTab(),
+          2 => _gender == 'wanita' ? _dietTab() : _makananTab(),
           _ => _progresTab(),
         },
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home), label: 'Beranda'),
-          NavigationDestination(
+        destinations: [
+          const NavigationDestination(icon: Icon(Icons.home), label: 'Beranda'),
+          const NavigationDestination(
             icon: Icon(Icons.calendar_month),
             label: 'Program',
           ),
-          NavigationDestination(icon: Icon(Icons.restaurant), label: 'Makanan'),
-          NavigationDestination(icon: Icon(Icons.show_chart), label: 'Progres'),
+          if (_gender == 'wanita')
+            const NavigationDestination(icon: Icon(Icons.spa), label: 'Diet')
+          else
+            const NavigationDestination(
+              icon: Icon(Icons.restaurant),
+              label: 'Makanan',
+            ),
+          const NavigationDestination(
+            icon: Icon(Icons.show_chart),
+            label: 'Progres',
+          ),
         ],
       ),
     );
@@ -2068,6 +2368,426 @@ class _HomeShellState extends State<HomeShell> {
               const Text(
                 'Catatan: ini panduan umum untuk orang sehat, bukan '
                 'pengganti saran dokter atau ahli gizi. Bila punya '
+                'kondisi kesehatan tertentu, konsultasikan dulu.',
+                style: TextStyle(fontSize: 12.5),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ---------------------------------------------------------- tab Diet
+  //
+  // Khusus porsi Wanita; porsi Pria tetap tab Makanan seperti semula.
+  static const _dietPink = Color(0xFFBE185D);
+  static const _dietPinkSoft = Color(0xFFFDF2F8);
+
+  void _saveDietChecklist() {
+    _prefs?.setString('dietCheckDate', _todayKey());
+    _prefs?.setStringList('dietChecked', _dietChecked.toList());
+    _prefs?.setInt('dietWater', _dietWater);
+  }
+
+  void _showSelfCare(SelfCare sc) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 4, 18, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: Image.asset(
+                  sc.asset,
+                  height: 200,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                '${sc.title} · ${sc.duration}',
+                style: const TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w800,
+                  color: _dietPink,
+                ),
+              ),
+              const SizedBox(height: 4),
+              const Text(
+                'Untuk badan lentur, postur tegak, dan rileks — '
+                'bukan janji mengubah bentuk wajah atau menambah tinggi.',
+                style: TextStyle(fontSize: 12.5),
+              ),
+              const SizedBox(height: 10),
+              for (var i = 0; i < sc.steps.length; i++)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CircleAvatar(
+                        radius: 12,
+                        backgroundColor: _dietPink,
+                        child: Text(
+                          '${i + 1}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          sc.steps[i],
+                          style: const TextStyle(fontSize: 14.5, height: 1.4),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _dietTab() {
+    final day = kDietDays[_dietDay];
+    final goal = kDietGoals[_dietGoal]!;
+    final mealLabels = [for (final m in day.meals) m.label];
+    return ListView(
+      children: [
+        _header(),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(14, 14, 14, 38),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Diet Wanita',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: _dietPink,
+                ),
+              ),
+              const SizedBox(height: 4),
+              const Text(
+                'Menu Indonesia terjangkau untuk menemani latihanmu — '
+                'tanpa diet ekstrem, tanpa suplemen wajib.',
+              ),
+              const SizedBox(height: 14),
+              const Text(
+                'Tujuanmu',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final e in kDietGoals.entries)
+                    ChoiceChip(
+                      label: Text(e.value.$1),
+                      selected: _dietGoal == e.key,
+                      selectedColor: _dietPinkSoft,
+                      side: BorderSide(
+                        color: _dietGoal == e.key
+                            ? _dietPink
+                            : Colors.grey.shade300,
+                      ),
+                      labelStyle: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: _dietGoal == e.key ? _dietPink : null,
+                      ),
+                      onSelected: (_) {
+                        setState(() => _dietGoal = e.key);
+                        _prefs?.setString('dietGoal', e.key);
+                      },
+                    ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: _dietPinkSoft,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(goal.$2, style: const TextStyle(height: 1.4)),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Menu 7 Hari',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 8),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    for (var i = 0; i < kDietDays.length; i++)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          label: Text(kDietDays[i].day),
+                          selected: _dietDay == i,
+                          selectedColor: _dietPinkSoft,
+                          side: BorderSide(
+                            color: _dietDay == i
+                                ? _dietPink
+                                : Colors.grey.shade300,
+                          ),
+                          labelStyle: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: _dietDay == i ? _dietPink : null,
+                          ),
+                          onSelected: (_) => setState(() => _dietDay = i),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              Card(
+                color: _dietPinkSoft,
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Menu ${day.day} · total ±${day.totalKkal} kkal · '
+                        'protein ±${day.totalProtein} g',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: _dietPink,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      for (final m in day.meals)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  '${m.label}: ${m.menu}',
+                                  style: const TextStyle(height: 1.35),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                '±${m.kkal} kkal\nprotein ${m.protein} g',
+                                textAlign: TextAlign.right,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.grey.shade700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      const SizedBox(height: 6),
+                      Text(
+                        day.note,
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Checklist Hari Ini',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 6),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Column(
+                    children: [
+                      for (final label in mealLabels)
+                        CheckboxListTile(
+                          dense: true,
+                          activeColor: _dietPink,
+                          title: Text(label),
+                          value: _dietChecked.contains(label),
+                          onChanged: (v) {
+                            setState(() {
+                              if (v == true) {
+                                _dietChecked.add(label);
+                              } else {
+                                _dietChecked.remove(label);
+                              }
+                            });
+                            _saveDietChecklist();
+                          },
+                        ),
+                      ListTile(
+                        dense: true,
+                        leading: const Icon(Icons.water_drop, color: _dietPink),
+                        title: Text('Air putih $_dietWater dari 8 gelas'),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.remove_circle_outline),
+                              onPressed: _dietWater <= 0
+                                  ? null
+                                  : () {
+                                      setState(() => _dietWater--);
+                                      _saveDietChecklist();
+                                    },
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.add_circle_outline),
+                              onPressed: _dietWater >= 8
+                                  ? null
+                                  : () {
+                                      setState(() => _dietWater++);
+                                      _saveDietChecklist();
+                                    },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Daftar Belanja Mingguan',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 6),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final group in kDietShopping.entries) ...[
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 10, 16, 2),
+                          child: Text(
+                            group.key,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              color: _dietPink,
+                            ),
+                          ),
+                        ),
+                        for (final item in group.value)
+                          CheckboxListTile(
+                            dense: true,
+                            activeColor: _dietPink,
+                            title: Text(item),
+                            value: _dietShopChecked.contains(item),
+                            onChanged: (v) {
+                              setState(() {
+                                if (v == true) {
+                                  _dietShopChecked.add(item);
+                                } else {
+                                  _dietShopChecked.remove(item);
+                                }
+                              });
+                              _prefs?.setStringList(
+                                'dietShopChecked',
+                                _dietShopChecked.toList(),
+                              );
+                            },
+                          ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Self-Care & Peregangan',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 4),
+              const Text(
+                'Untuk lentur, postur tegak, dan rileks. Ketuk untuk '
+                'langkahnya.',
+                style: TextStyle(fontSize: 12.5),
+              ),
+              const SizedBox(height: 10),
+              GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 0.95,
+                children: [
+                  for (final sc in kSelfCare)
+                    InkWell(
+                      borderRadius: BorderRadius.circular(16),
+                      onTap: () => _showSelfCare(sc),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: _dietPinkSoft,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        padding: const EdgeInsets.all(10),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: Image.asset(
+                                sc.asset,
+                                height: 86,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              sc.title,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w800,
+                                color: _dietPink,
+                              ),
+                            ),
+                            Text(
+                              sc.duration,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey.shade700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              const Text(
+                'Catatan: perkiraan kalori/protein bersifat kasar dan ini '
+                'panduan umum untuk orang sehat, bukan pengganti saran '
+                'dokter atau ahli gizi. Bila hamil, menyusui, atau punya '
                 'kondisi kesehatan tertentu, konsultasikan dulu.',
                 style: TextStyle(fontSize: 12.5),
               ),
@@ -2965,6 +3685,24 @@ class _ExerciseDetailState extends State<ExerciseDetail> {
               style: const TextStyle(color: Color(0xFF9A3412)),
             ),
           ),
+          const SizedBox(height: 10),
+          if (e.tipsPelatih.isNotEmpty)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.sports, size: 18, color: widget.accent),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    'Tips pelatih: ${e.tipsPelatih}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      height: 1.35,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           const SizedBox(height: 14),
           Card(
             child: Padding(

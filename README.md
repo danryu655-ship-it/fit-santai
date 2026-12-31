@@ -29,6 +29,8 @@ permanen setelah dikonfirmasi) → pilih level → masuk menu olahraga.
 | <img src="docs/screenshots/splash.png" width="220" alt="Splash screen logo Fit Santai"> | <img src="docs/screenshots/pilih-porsi.png" width="220" alt="Pilih porsi Pria atau Wanita"> | <img src="docs/screenshots/pilih-level.png" width="220" alt="Pilih level Newbie, Novice dan Advance bergembok"> |
 | **Beranda + kartu streak** | **Detail gerakan + manfaat** | **Tab Makanan** |
 | <img src="docs/screenshots/beranda.png" width="220" alt="Beranda dengan kartu streak dan daftar gerakan"> | <img src="docs/screenshots/detail-gerakan.png" width="220" alt="Detail gerakan dengan manfaat dan langkah"> | <img src="docs/screenshots/makanan.png" width="220" alt="Tab Makanan pendukung latihan"> |
+| **Tab Diet khusus Wanita** | | |
+| <img src="docs/screenshots/diet.png" width="220" alt="Tab Diet Wanita dengan menu 7 hari"> | | |
 
 ## Fitur
 
@@ -44,12 +46,19 @@ permanen setelah dikonfirmasi) → pilih level → masuk menu olahraga.
 - **Beranda**: latihan hari ini dengan gambar peraga, centang gerakan,
   progress, kartu streak.
 - **Detail gerakan**: gambar peraga statis, manfaat ("Bagus untuk… /
-  Menguatkan…"), langkah 1-2-3, catatan "Perhatikan", sesuaikan repetisi,
-  timer istirahat 60 detik.
+  Menguatkan…"), tips pelatih, langkah 1-2-3, catatan "Perhatikan",
+  sesuaikan repetisi, timer istirahat 60 detik.
 - **Program**: jadwal mingguan + notifikasi pengingat harian pelindung
   streak (default 06.30, opsi pengingat malam 19.00, tidak bunyi Minggu).
-- **Makanan**: panduan sebelum/sesudah latihan, target protein harian
-  (1,2–1,6 g/kg berat badan), sumber protein hemat, contoh menu sehari.
+- **Makanan** (porsi Pria): panduan sebelum/sesudah latihan, target protein
+  harian (1,2–1,6 g/kg berat badan), sumber protein hemat, contoh menu
+  sehari.
+- **Diet** (khusus porsi Wanita, menggantikan tab Makanan): pilihan tujuan
+  (turun/jaga/bentuk badan), menu 7 hari makanan Indonesia terjangkau
+  dengan perkiraan kkal + protein, checklist makan + air 8 gelas harian,
+  daftar belanja mingguan, dan self-care peregangan (morning stretch,
+  postur tegak, relaksasi leher-bahu, sebelum tidur). Tanpa diet ekstrem
+  dan tanpa klaim medis.
 - **Progres**: streak, total sesi, grafik 7 hari, catatan berat badan.
 - Semua data lokal di HP (shared_preferences), tanpa server.
 
