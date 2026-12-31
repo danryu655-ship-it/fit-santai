@@ -1,10 +1,34 @@
-# Fit Santai — Olahraga Harian
+<p align="center">
+  <img src="assets/logo.png" alt="Logo Fit Santai" width="180">
+</p>
+
+<h1 align="center">Fit Santai — Olahraga Harian</h1>
+
+<p align="center">
+  <b>Olahraga di rumah, tanpa alat.</b><br>
+  Porsi Pria &amp; Wanita dibedakan, level bergembok streak harian,
+  panduan makanan pendukung latihan — offline, tanpa akun.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-Android-02569B?logo=flutter&logoColor=white" alt="Flutter Android">
+  <img src="https://img.shields.io/badge/offline-tanpa%20akun-2F5D3A" alt="Offline tanpa akun">
+  <img src="https://img.shields.io/badge/streak-90%20%2F%20270%20hari-C7502B" alt="Streak 90/270 hari">
+</p>
 
 Aplikasi olahraga di rumah tanpa alat, offline, tanpa akun. Dibangun dengan
 Flutter untuk Android (package `com.danryu.fitsantai`).
 
 Alur pertama buka: splash logo → pilih porsi **Pria/Wanita** (terkunci
 permanen setelah dikonfirmasi) → pilih level → masuk menu olahraga.
+
+## Screenshot
+
+| Splash logo | Pilih porsi Pria/Wanita | Pilih level bergembok |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/splash.png" width="220" alt="Splash screen logo Fit Santai"> | <img src="docs/screenshots/pilih-porsi.png" width="220" alt="Pilih porsi Pria atau Wanita"> | <img src="docs/screenshots/pilih-level.png" width="220" alt="Pilih level Newbie, Novice dan Advance bergembok"> |
+| **Beranda + kartu streak** | **Detail gerakan + manfaat** | **Tab Makanan** |
+| <img src="docs/screenshots/beranda.png" width="220" alt="Beranda dengan kartu streak dan daftar gerakan"> | <img src="docs/screenshots/detail-gerakan.png" width="220" alt="Detail gerakan dengan manfaat dan langkah"> | <img src="docs/screenshots/makanan.png" width="220" alt="Tab Makanan pendukung latihan"> |
 
 ## Fitur
 
