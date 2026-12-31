@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Latar splash/launch, samakan dengan kAppBg di lib/main.dart -->
+    <color name="app_bg">#F2F7EE</color>
+</resources>
